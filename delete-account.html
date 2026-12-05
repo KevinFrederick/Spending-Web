@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account & Data Deletion - Spending</title>
+  <meta name="description" content="Step-by-step account and data deletion instructions for the Spending Android app, including in-app self-service and email deletion request options.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 7V4C19 3.735 18.895 3.48 18.707 3.293C18.52 3.105 18.265 3 18 3H5C4.47 3 3.961 3.211 3.586 3.586C3.211 3.961 3 4.47 3 5M19 7H5C4.47 7 3.961 6.789 3.586 6.414C3.211 6.039 3 5.53 3 5M19 7H20C20.265 7 20.52 7.105 20.707 7.293C20.895 7.48 21 7.735 21 8V12M3 5V19C3 19.53 3.211 20.039 3.586 20.414C3.961 20.789 4.47 21 5 21H20C20.265 21 20.52 20.895 20.707 20.707C20.895 20.52 21 20.265 21 20V16M21 12H18C17.47 12 16.961 12.211 16.586 12.586C16.211 12.961 16 13.47 16 14C16 14.53 16.211 15.039 16.586 15.414C16.961 15.789 17.47 16 18 16H21M21 12C21.265 12 21.52 12.105 21.707 12.293C21.895 12.48 22 12.735 22 13V15C22 15.265 21.895 15.52 21.707 15.707C21.52 15.895 21.265 16 21 16"/>
+        </svg>
+        <span>Spending</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 1rem;">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="delete-account.html">Delete Account</a></li>
+          <!-- TODO: Replace with official support email -->
+          <li><a href="mailto:YOUR_SUPPORT_EMAIL@domain.com">Support</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light and Dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Deletion Guide -->
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-header">
+        <a href="index.html" class="back-link">&larr; Back to Spending Home</a>
+        <h1 class="legal-title">Account & Data Deletion Guide</h1>
+        <p class="legal-meta">Compliant with Google Play Data Safety & User Deletion Requirements</p>
+      </div>
+
+      <div class="legal-content">
+        <!-- Overview -->
+        <section class="legal-section">
+          <h2>Managing Your Data in Spending</h2>
+          <p>
+            At <strong>Spending</strong>, we respect your right to access, manage, and permanently delete your personal and financial data. Below are instructions for deleting your account both within the mobile app and via email request if you have already uninstalled the application.
+          </p>
+        </section>
+
+        <!-- Guest Mode Data -->
+        <section class="legal-section">
+          <h2>1. Guest Mode Users (Offline Only)</h2>
+          <div class="notice-box">
+            <strong>No Cloud Account Required:</strong> If you use Spending in Guest Mode, none of your financial data, categories, or settings are stored on external cloud servers.
+          </div>
+          <p>
+            To completely delete all local app data in Guest Mode:
+          </p>
+          <ul class="legal-list">
+            <li>Go to your device <strong>Android Settings &rarr; Apps &rarr; Spending &rarr; Storage & Cache</strong> and tap <strong>Clear Data</strong>.</li>
+            <li>Alternatively, uninstalling the Spending app permanently deletes all SQLite database files from your device.</li>
+          </ul>
+        </section>
+
+        <!-- In-App Self Service -->
+        <section class="legal-section">
+          <h2>2. In-App Account Deletion (Active App Users)</h2>
+          <p>If you have registered an account and currently have the Spending app installed on your Android device:</p>
+
+          <div class="step-cards">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-text">
+                <h4>Open the Spending App</h4>
+                <p>Launch Spending on your Android device and ensure you are logged into your account.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-text">
+                <h4>Navigate to Profile Settings</h4>
+                <p>Tap on the <strong>Profile</strong> / Settings icon in the bottom navigation bar.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-text">
+                <h4>Select Delete Account</h4>
+                <p>Scroll down to the <em>Privacy & Security</em> section and tap <strong>Delete Account</strong>.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-text">
+                <h4>Confirm & Re-Authenticate</h4>
+                <p>Re-enter your credentials when prompted to confirm permanent removal of your account and cloud synced data.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Out-of-App Request -->
+        <section class="legal-section">
+          <h2>3. Out-of-App Deletion Request (Uninstalled App)</h2>
+          <p>
+            If you have already uninstalled the Spending app and wish to permanently delete your registered cloud account and associated data without reinstalling, you may submit a request directly to our support team:
+          </p>
+
+          <div class="notice-box warning">
+            <strong>Verification Required:</strong> Your deletion request must be submitted from the email address registered with your Spending account so we can verify ownership before purging cloud data.
+          </div>
+
+          <!-- TODO: Replace with official support email -->
+          <p>
+            <a href="mailto:YOUR_SUPPORT_EMAIL@domain.com?subject=Account%20Deletion%20Request%20-%20Spending" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              Request Account Deletion via Email
+            </a>
+          </p>
+
+          <p style="margin-top: 1rem;">
+            Or manually send an email to <code>YOUR_SUPPORT_EMAIL@domain.com</code> with the subject line <code>Account Deletion Request - Spending</code> and include your registered account email.
+          </p>
+        </section>
+
+        <!-- Retention & Data Purge -->
+        <section class="legal-section">
+          <h2>4. Data Purge & Retention Commitment</h2>
+          <p>Upon account deletion (whether completed in-app or via email request):</p>
+          <ul class="legal-list">
+            <li><strong>Permanent Deletion:</strong> Your Firebase Authentication user account, Cloud Firestore profile (<code>users/{uid}</code>), and all subcollection transaction records (<code>users/{uid}/transactions</code>) are permanently deleted.</li>
+            <li><strong>Timeline:</strong> Deletion requests processed via email are completed within <strong>7 business days</strong>. In-app deletions take effect immediately.</li>
+            <li><strong>No Retention:</strong> We do not retain backup copies or archival logs of your deleted transaction history or credentials.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-copy">
+        &copy; <script>document.write(new Date().getFullYear())</script> Spending. All rights reserved.
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="delete-account.html">Delete Account</a></li>
+        <!-- TODO: Replace with official support email -->
+        <li><a href="mailto:YOUR_SUPPORT_EMAIL@domain.com">Support Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          const currentTheme = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          localStorage.setItem('theme', nextTheme);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

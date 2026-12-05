@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spending - Offline-First Multi-Currency Expense Tracker</title>
+  <meta name="description" content="Spending is an offline-first multi-currency Android expense tracker with guest mode, date-specific exchange rate conversion, and biometric lock security.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="svg/app_icon_wallet.svg" />
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 7V4C19 3.735 18.895 3.48 18.707 3.293C18.52 3.105 18.265 3 18 3H5C4.47 3 3.961 3.211 3.586 3.586C3.211 3.961 3 4.47 3 5M19 7H5C4.47 7 3.961 6.789 3.586 6.414C3.211 6.039 3 5.53 3 5M19 7H20C20.265 7 20.52 7.105 20.707 7.293C20.895 7.48 21 7.735 21 8V12M3 5V19C3 19.53 3.211 20.039 3.586 20.414C3.961 20.789 4.47 21 5 21H20C20.265 21 20.52 20.895 20.707 20.707C20.895 20.52 21 20.265 21 20V16M21 12H18C17.47 12 16.961 12.211 16.586 12.586C16.211 12.961 16 13.47 16 14C16 14.53 16.211 15.039 16.586 15.414C16.961 15.789 17.47 16 18 16H21M21 12C21.265 12 21.52 12.105 21.707 12.293C21.895 12.48 22 12.735 22 13V15C22 15.265 21.895 15.52 21.707 15.707C21.52 15.895 21.265 16 21 16"/>
+        </svg>
+        <span>Spending</span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 1rem;">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="delete-account.html">Delete Account</a></li>
+          <!-- TODO: Replace with official support email -->
+          <li><a href="mailto:YOUR_SUPPORT_EMAIL@domain.com">Support</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light and Dark theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 7V4C19 3.735 18.895 3.48 18.707 3.293C18.52 3.105 18.265 3 18 3H5C4.47 3 3.961 3.211 3.586 3.586C3.211 3.961 3 4.47 3 5M19 7H5C4.47 7 3.961 6.789 3.586 6.414C3.211 6.039 3 5.53 3 5M19 7H20C20.265 7 20.52 7.105 20.707 7.293C20.895 7.48 21 7.735 21 8V12M3 5V19C3 19.53 3.211 20.039 3.586 20.414C3.961 20.789 4.47 21 5 21H20C20.265 21 20.52 20.895 20.707 20.707C20.895 20.52 21 20.265 21 20V16M21 12H18C17.47 12 16.961 12.211 16.586 12.586C16.211 12.961 16 13.47 16 14C16 14.53 16.211 15.039 16.586 15.414C16.961 15.789 17.47 16 18 16H21M21 12C21.265 12 21.52 12.105 21.707 12.293C21.895 12.48 22 12.735 22 13V15C22 15.265 21.895 15.52 21.707 15.707C21.52 15.895 21.265 16 21 16"/>
+          </svg>
+          Multi-Currency Android Expense Tracker
+        </span>
+        <h1 class="hero-title">Master Your Finances Anywhere,<br>In Any Currency</h1>
+        <p class="hero-subtitle">
+          Log daily expenses, convert multi-currency transactions with historical exchange rates, analyze spending trends with visual reports, and sync your data securely.
+        </p>
+        <div class="hero-cta">
+          <a href="https://play.google.com/store/apps/details?id=com.kevinfreyap.jetspending"
+             class="google-play-badge"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Get it on Google Play">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                 alt="Get it on Google Play" />
+          </a>
+          <a href="privacy.html" class="btn btn-secondary">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Stats / Highlights -->
+    <section class="highlight-banner">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Private & Secure Financial Tracking</p>
+          </div>
+          <div class="stat-item">
+            <h3>6</h3>
+            <p>Supported Currencies</p>
+          </div>
+          <div class="stat-item">
+            <h3>Zero</h3>
+            <p>Data Harvested in Guest Mode</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2 class="section-title">Built for Modern Spenders & Travelers</h2>
+        <p class="section-subtitle">Powerful financial management packaged into an intuitive, secure, and privacy-conscious Android app.</p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3 class="feature-title">Offline-First Guest Mode</h3>
+            <p class="feature-desc">
+              Start tracking expenses instantly without signing up. All your transactions are stored locally on your device in an encrypted SQLite database. Zero mandatory cloud upload.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">💱</div>
+            <h3 class="feature-title">Multi-Currency Conversion</h3>
+            <p class="feature-desc">
+              Log transactions seamlessly in IDR, USD, TWD, SGD, MYR, or JPY with automatic date-specific historical exchange rate conversion.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3 class="feature-title">Biometric & Screen Protection</h3>
+            <p class="feature-desc">
+              Protect your private financial data with optional fingerprint/face unlock and configurable <code>FLAG_SECURE</code> screenshot & screen recording prevention.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">☁️</div>
+            <h3 class="feature-title">Seamless Firebase Cloud Sync</h3>
+            <p class="feature-desc">
+              Register an account whenever you are ready to backup your data. Effortlessly sync your balances and transactions across multiple Android devices using Firebase Cloud Firestore.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Screenshots Showcase Section -->
+    <section id="screenshots" class="screenshots-section">
+      <div class="container">
+        <h2 class="section-title">Experience Spending in Action</h2>
+        <p class="section-subtitle">Designed with a modern Material 3 Jetpack Compose UI that dynamically adapts to Light and Dark themes.</p>
+
+        <div class="screenshots-grid">
+          <!-- Screenshot 1: Dashboard -->
+          <div class="screenshot-card">
+            <div class="screenshot-img-wrapper">
+              <img src="images/Spending_Light_Dashboard.jpg" alt="Spending App Dashboard Screen" class="img-light" loading="lazy">
+              <img src="images/Spending_Dark_Dashboard.jpg" alt="Spending App Dashboard Screen" class="img-dark" loading="lazy">
+            </div>
+            <div class="screenshot-caption">Intuitive Dashboard & Summary</div>
+          </div>
+
+          <!-- Screenshot 2: Add Transaction -->
+          <div class="screenshot-card">
+            <div class="screenshot-img-wrapper">
+              <img src="images/Spending_Light_Add_Transaction.jpg" alt="Add Expense & Multi-Currency Form" class="img-light" loading="lazy">
+              <img src="images/Spending_Dark_Add_Transaction.jpg" alt="Add Expense & Multi-Currency Form" class="img-dark" loading="lazy">
+            </div>
+            <div class="screenshot-caption">Multi-Currency Transaction Form</div>
+          </div>
+
+          <!-- Screenshot 3: Reports -->
+          <div class="screenshot-card">
+            <div class="screenshot-img-wrapper">
+              <img src="images/Spending_Light_Reports.jpg" alt="Financial Analytics & Expense Breakdown" class="img-light" loading="lazy">
+              <img src="images/Spending_Dark_Reports.jpg" alt="Financial Analytics & Expense Breakdown" class="img-dark" loading="lazy">
+            </div>
+            <div class="screenshot-caption">Visual Analytics & Reports</div>
+          </div>
+
+          <!-- Screenshot 4: Biometric Lock -->
+          <div class="screenshot-card">
+            <div class="screenshot-img-wrapper">
+              <img src="images/Spending_Light_Locked.jpg" alt="Biometric Lock Screen Security" class="img-light" loading="lazy">
+              <img src="images/Spending_Dark_Locked.jpg" alt="Biometric Lock Screen Security" class="img-dark" loading="lazy">
+            </div>
+            <div class="screenshot-caption">Biometric Screen Security</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-copy">
+        &copy; <script>document.write(new Date().getFullYear())</script> Spending. All rights reserved.
+      </div>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="delete-account.html">Account Deletion</a></li>
+        <!-- TODO: Replace with official support email -->
+        <li><a href="mailto:YOUR_SUPPORT_EMAIL@domain.com">Support Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          const currentTheme = document.documentElement.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          localStorage.setItem('theme', nextTheme);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
