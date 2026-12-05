@@ -1,6 +1,4 @@
-/* Spending Web Portal Stylesheet - Matching Android App Theme */
 :root {
-  /* Light Theme (Derived from Android app LightColorScheme) */
   --bg-color: #FAFCFB;
   --card-bg: #FFFFFF;
   --card-border: #D8E1DC;
@@ -141,6 +139,15 @@ a:hover {
   height: 4.25rem;
 }
 
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -217,9 +224,11 @@ a:hover {
   }
 
   .nav-links {
+    display: flex;
+    align-items: center;
     gap: 0.75rem;
+    min-width: 0;
     overflow-x: auto;
-    max-width: 55vw;
     white-space: nowrap;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
