@@ -60,7 +60,7 @@
       <div class="legal-header">
         <a href="index.html" class="back-link">&larr; Back to Spending Home</a>
         <h1 class="legal-title">Privacy Policy</h1>
-        <p class="legal-meta">Effective Date: December 5, 2026 &bull; Last Updated: December 5, 2026</p>
+        <p class="legal-meta">Effective Date: December 5, 2026 &bull; Last Updated: December 6, 2026</p>
       </div>
 
       <div class="legal-content">
@@ -87,7 +87,7 @@
 
           <ul class="legal-list">
             <li>
-              <strong>Firebase Authentication:</strong> When you register or log in (via Email/Password or Google Sign-In), we store your email address, display name, and unique Firebase User Identifier (UID).
+              <strong>Firebase Authentication:</strong> When you register or log in (via Email/Password or Google Sign-In), we store your email address, display name, profile picture URL (if provided by Google Sign-In) and unique Firebase User Identifier (UID).
             </li>
             <li>
               <strong>Cloud Firestore:</strong> To enable multi-device sync, your transaction records, currency preferences, and category settings are encrypted in transit and at rest within Cloud Firestore under your specific user account (<code>users/{uid}</code>).
@@ -96,7 +96,7 @@
               <strong>Firebase Crashlytics & Analytics:</strong> We collect anonymous crash logs, system diagnostic data, app execution events, and device performance metrics to identify bugs and improve app stability. These diagnostics contain no PII or raw transaction amounts.
             </li>
             <li>
-              <strong>Public Currency API:</strong> When performing date-specific historical currency conversions across supported currencies (IDR, USD, TWD, SGD, MYR, JPY), the app sends anonymous date and currency pair queries (e.g. USD/IDR on 2024-10-01) to a public currency exchange API. No user identifiers, device tokens, or personal information are sent with these queries.
+              <strong>Public Currency API & Exchange Rates:</strong> When performing historical currency conversions, the app retrieves date-specific exchange rate tables for supported currencies (including USD, EUR, GBP, AUD, IDR, SGD, MYR, THB, VND, PHP, TWD, JPY, KRW, CNY, and HKD). Rates are cached locally and in cloud database storage to minimize network usage. When rates are missing, the app fetches anonymous daily exchange rate tables from a public currency exchange API. No user identifiers, device tokens, or personal information are attached to these requests.
             </li>
           </ul>
         </section>
@@ -120,7 +120,7 @@
           </p>
           <ul class="legal-list">
             <li><strong>Local Guest Data:</strong> You can purge all local transactions and app data at any time by clearing application storage in Android System Settings or uninstalling the app.</li>
-            <li><strong>Cloud Account Deletion:</strong> Registered users can permanently delete their cloud account and all synced transaction data at any time directly in app (<em>Settings &rarr; Privacy &amp; Security &rarr; Delete Account</em>) or via email request. Please visit our <a href="delete-account.html">Account & Data Deletion Page</a> for complete instructions.</li>
+            <li><strong>Cloud Account Deletion:</strong> Registered users can permanently delete their cloud account, synced transaction data, and local app data at any time directly in app (<em>Settings &rarr; Privacy &amp; Security &rarr; Delete Account</em>) or via email request. Please visit our <a href="delete-account.html">Account & Data Deletion Page</a> for complete instructions.</li>
           </ul>
         </section>
 
@@ -130,6 +130,7 @@
           <p>We work with trusted third-party service providers compliant with Google Play Console policies:</p>
           <ul class="legal-list">
             <li><strong>Google Firebase:</strong> Authentication, Firestore, Crashlytics, and Analytics (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy</a>).</li>
+            <li><strong>Currency API:</strong> Open-source currency exchange rate API hosted on Cloudflare Pages (currency-api.pages.dev) used solely to retrieve anonymous daily exchange rate tables (<a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">GitHub Repository</a>).</li>
           </ul>
         </section>
 
