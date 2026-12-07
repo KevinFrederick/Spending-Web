@@ -402,6 +402,13 @@ a:hover {
   display: block;
 }
 
+.hero-cta .btn {
+  height: 51px;
+  padding: 0 1.5rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+}
+
 .hero-cta .btn-secondary {
   height: 51px;
   padding: 0 1.5rem;
@@ -428,6 +435,11 @@ a:hover {
   .hero-cta .btn-secondary {
     width: auto;
     min-width: 155px
+  }
+
+  .hero-cta .btn {
+    width: auto;
+    min-width: 185px;
   }
 }
 
